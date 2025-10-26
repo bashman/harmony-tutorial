@@ -1,0 +1,91 @@
+/* src/gui/components/shared/AnimatedButton.css */
+
+.animated-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    user-select: none;
+    overflow: hidden;
+}
+
+.animated-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent
+    );
+    transition: left 0.5s;
+}
+
+.animated-button:hover::before {
+    left: 100%;
+}
+
+.animated-button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg-primary);
+    box-shadow: 0 0 20px rgba(107, 197, 207, 0.5);
+    transform: translateY(-2px);
+}
+
+.animated-button:active {
+    transform: translateY(0);
+    box-shadow: 0 0 10px rgba(107, 197, 207, 0.3);
+}
+
+.animated-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.animated-button.variant-filled {
+    background-color: var(--color-primary);
+    color: var(--color-bg-primary);
+}
+
+.animated-button.variant-filled:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+.animated-button.variant-danger {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.animated-button.variant-danger:hover {
+    background-color: var(--color-accent);
+    color: var(--color-bg-primary);
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+}
+
+.animated-button.size-small {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+}
+
+.animated-button.size-large {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-lg);
+}
